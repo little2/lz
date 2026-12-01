@@ -300,8 +300,8 @@ class BotScripts:
 			await s.wait_reply(timeout=15)
 
 	@staticmethod
-	async def script_onyx_kfuhflrbot() -> None:
-		async with BotScripts._session("@onyx_kfuhflrbot") as s:
+	async def LiteAI_ai() -> None:
+		async with BotScripts._session("@LiteAI_ai") as s:
 			await s.send("⭐ 今日签到")
 			reply = await s.wait_reply(timeout=30)
 			if not reply:
@@ -312,7 +312,7 @@ class BotScripts:
 				button_row = buttons[0]
 				if len(button_row) >= 2:
 					second = button_row[1]
-					print(f"[onyx_kfuhflrbot] 发现按钮，固定点第二个: {second!r}", flush=True)
+					print(f"[LiteAI_ai] 发现按钮，固定点第二个: {second!r}", flush=True)
 					await s.click_by_text(reply, str(second.get("text", "")))
 
 					wrong_reply = await s.wait_reply(timeout=30)

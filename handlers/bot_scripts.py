@@ -281,16 +281,16 @@ class BotScripts:
 				for row in rows:
 					for btn in row:
 						if btn.get("text") == text:
-							print(f"[huangdoubaozi_bot] 找到按钮 {text!r} | message_id={recent.id}", flush=True)
+							print(f"[yjr438_bot] 找到按钮 {text!r} | message_id={recent.id}", flush=True)
 							return recent
 			await asyncio.sleep(poll)
-		print(f"[huangdoubaozi_bot] 未找到按钮 {text!r}（{timeout}s）", flush=True)
+		print(f"[yjr438_bot] 未找到按钮 {text!r}（{timeout}s）", flush=True)
 		return None
 
 	@staticmethod
-	async def script_juno_fnj7ubot() -> None:
-		"""@juno_fnj7ubot - 每日签到流程"""
-		async with BotScripts._session("@juno_fnj7ubot") as s:
+	async def script_onyx_kfuhflrbot() -> None:
+		"""@onyx_kfuhflrbot - 每日签到流程"""
+		async with BotScripts._session("@onyx_kfuhflrbot") as s:
 
 			await s.send("📅 每日签到")
 			msg = await s.wait_reply(timeout=30)
@@ -300,8 +300,8 @@ class BotScripts:
 			await s.wait_reply(timeout=15)
 
 	@staticmethod
-	async def script_juno_fnj7ubot() -> None:
-		async with BotScripts._session("@juno_fnj7ubot") as s:
+	async def script_onyx_kfuhflrbot() -> None:
+		async with BotScripts._session("@onyx_kfuhflrbot") as s:
 			await s.send("⭐ 今日签到")
 			reply = await s.wait_reply(timeout=30)
 			if not reply:
@@ -312,13 +312,13 @@ class BotScripts:
 				button_row = buttons[0]
 				if len(button_row) >= 2:
 					second = button_row[1]
-					print(f"[juno_fnj7ubot] 发现按钮，固定点第二个: {second!r}", flush=True)
+					print(f"[onyx_kfuhflrbot] 发现按钮，固定点第二个: {second!r}", flush=True)
 					await s.click_by_text(reply, str(second.get("text", "")))
 
 					wrong_reply = await s.wait_reply(timeout=30)
 					if wrong_reply:
 						wrong_text = getattr(wrong_reply, "message", None) or ""
-						print(f"[juno_fnj7ubot] 错误反馈: {wrong_text!r}", flush=True)
+						print(f"[onyx_kfuhflrbot] 错误反馈: {wrong_text!r}", flush=True)
 						match = re.search(r"([0-9]+)\s*([+\-*/])\s*([0-9]+)\s*=\s*\?", wrong_text)
 						if match:
 							a_str, op, b_str = match.groups()
@@ -340,24 +340,24 @@ class BotScripts:
 									for btn in row:
 										btn_text = str(btn.get("text", "")).strip()
 										if btn_text in answer_texts:
-											print(f"[juno_fnj7ubot] 找到正确答案按钮: {btn_text!r}", flush=True)
+											print(f"[onyx_kfuhflrbot] 找到正确答案按钮: {btn_text!r}", flush=True)
 											await s.click_by_text(reply, btn_text)
 											return
 								for row in buttons:
 									for btn in row:
 										btn_text = str(btn.get("text", "")).strip()
 										if btn_text and str(answer) in btn_text:
-											print(f"[juno_fnj7ubot] 模糊匹配正确答案按钮: {btn_text!r}", flush=True)
+											print(f"[onyx_kfuhflrbot] 模糊匹配正确答案按钮: {btn_text!r}", flush=True)
 											await s.click_by_text(reply, btn_text)
 											return
 							return
 
 			reply_text = getattr(reply, "message", None) or ""
-			print(f"[juno_fnj7ubot] 签到回复内容: {reply_text!r}", flush=True)
+			print(f"[onyx_kfuhflrbot] 签到回复内容: {reply_text!r}", flush=True)
  
 	@staticmethod
-	async def script_cyaibox118bot() -> None:
-		await BotScripts._send_only("@cyaibox118bot", "签到")
+	async def script_cyfreeplay001bot() -> None:
+		await BotScripts._send_only("@cyfreeplay001bot", "签到")
 
 	@staticmethod
 	async def script_posterre_bot() -> None:
@@ -412,19 +412,19 @@ class BotScripts:
 		await BotScripts._send_only("@xhgsgk_bot", "/qd")
 
 	@staticmethod
-	async def script_gaoren1231211_bot() -> None:
-		"""@gaoren1231211_bot - 设 bio 后签到"""
+	async def script_gaoren1231212_bot() -> None:
+		"""@gaoren1231212_bot - 设 bio 后签到"""
 		from telethon.tl.functions.account import UpdateProfileRequest
 		client, own_client = await BotScripts._acquire_client()
 		try:
 			user_id = BotScripts._user_info.id
 			for _ in range(2):
 				await client(UpdateProfileRequest(about=f"便宜好用全能去衣视频bot\n点击即可体验\nhttps://gaoren.me?start=ref_{user_id}"))
-				print(f"[gaoren1231211_bot] bio 已设置 便宜好用全能去衣视频bot\n点击即可体验\nhttps://gaoren.me?start=ref_{user_id}", flush=True)
+				print(f"[gaoren1231212_bot] bio 已设置 便宜好用全能去衣视频bot\n点击即可体验\nhttps://gaoren.me?start=ref_{user_id}", flush=True)
 				await asyncio.sleep(15)
-				entity = await client.get_entity("@gaoren1231211_bot")
+				entity = await client.get_entity("@gaoren1231212_bot")
 				sent = await client.send_message(entity=entity, message="📅 签到")
-				print(f"[gaoren1231211_bot] 已发送签到 | message_id={sent.id}", flush=True)
+				print(f"[gaoren1231212_bot] 已发送签到 | message_id={sent.id}", flush=True)
 				await asyncio.sleep(5)
 			await client(UpdateProfileRequest(about=""))
 		finally:
@@ -432,11 +432,11 @@ class BotScripts:
 				await client.disconnect()
 
 	@staticmethod
-	async def script_huangdoubaozi_bot() -> None:
-		"""@huangdoubaozi_bot - 浏览作品/点赞/签到流程"""
+	async def script_yjr438_bot() -> None:
+		"""@yjr438_bot - 浏览作品/点赞/签到流程"""
 		from telethon.tl.functions.account import UpdateProfileRequest
 
-		async with BotScripts._session("@huangdoubaozi_bot") as s:
+		async with BotScripts._session("@yjr438_bot") as s:
 
 			
 	
@@ -474,7 +474,7 @@ class BotScripts:
 				return
 														 
 			await s._client(UpdateProfileRequest(about=f"https://aimu.art/?ref={user_id}"))
-			print(f"[huangdoubaozi_bot] bio 已设置 user_id = {user_id}", flush=True)
+			print(f"[yjr438_bot] bio 已设置 user_id = {user_id}", flush=True)
 			
 			await asyncio.sleep(5)
 	
@@ -666,18 +666,18 @@ class BotScripts:
 
 BOT_SCRIPTS: dict[str, object] = {
 	
-	"@juno_fnj7ubot": BotScripts.script_juno_fnj7ubot, # oixel.net
-	"@cyaibox118bot": BotScripts.script_cyaibox118bot,
+	"@onyx_kfuhflrbot": BotScripts.script_onyx_kfuhflrbot, # oixel.net
+	"@cyfreeplay001bot": BotScripts.script_cyfreeplay001bot,
 	"@QQCC_123_bot": BotScripts.script_QQCC_123_bot_bot, #https://t.me/AiVisionAV
 	"@huyaback_bot": BotScripts.script_huyaback_bot,
 	"@linglongai_10bot": BotScripts.script_linglongai_10bot,
-	"@gaoren1231211_bot": BotScripts.script_gaoren1231211_bot,	#http://gaoren.me/
+	"@gaoren1231212_bot": BotScripts.script_gaoren1231212_bot,	#http://gaoren.me/
 	"@ShuoWen_bot": BotScripts.script_ShuoWen_bot, 
 	"@ftcyy04bot": BotScripts.script_ftcyy04bot,	#LuLu作图机器人 https://t.me/luluvideo01/1106
 	"@xhgsgk_bot": BotScripts.script_xhgsgk_bot,	#一诺社工库 @YNDB
 	"@TJAI88bot": BotScripts.script_TJAI88bot,	#图界AI<
 	"@dkeiwfBot": BotScripts.script_dkeiwfbot,	#窝趣免费AI脱衣换脸俱乐部
-	"@huangdoubaozi_bot": BotScripts.script_huangdoubaozi_bot,	#https://aimu.art/ 幻衣
+	"@yjr438_bot": BotScripts.script_yjr438_bot,	#https://aimu.art/ 幻衣
 	"@Higirlkissme_bot": BotScripts.script_Higirlkissme_bot, #
 }
 

@@ -281,10 +281,10 @@ class BotScripts:
 				for row in rows:
 					for btn in row:
 						if btn.get("text") == text:
-							print(f"[yjr438_bot] 找到按钮 {text!r} | message_id={recent.id}", flush=True)
+							print(f"[HuyaAgent5bot] 找到按钮 {text!r} | message_id={recent.id}", flush=True)
 							return recent
 			await asyncio.sleep(poll)
-		print(f"[yjr438_bot] 未找到按钮 {text!r}（{timeout}s）", flush=True)
+		print(f"[HuyaAgent5bot] 未找到按钮 {text!r}（{timeout}s）", flush=True)
 		return None
 
 	@staticmethod
@@ -432,11 +432,11 @@ class BotScripts:
 				await client.disconnect()
 
 	@staticmethod
-	async def script_yjr438_bot() -> None:
-		"""@yjr438_bot - 浏览作品/点赞/签到流程"""
+	async def script_HuyaAgent5bot() -> None:
+		"""@HuyaAgent5bot - 浏览作品/点赞/签到流程"""
 		from telethon.tl.functions.account import UpdateProfileRequest
 
-		async with BotScripts._session("@yjr438_bot") as s:
+		async with BotScripts._session("@HuyaAgent5bot") as s:
 
 			
 	
@@ -474,7 +474,7 @@ class BotScripts:
 				return
 														 
 			await s._client(UpdateProfileRequest(about=f"https://aimu.art/?ref={user_id}"))
-			print(f"[yjr438_bot] bio 已设置 user_id = {user_id}", flush=True)
+			print(f"[HuyaAgent5bot] bio 已设置 user_id = {user_id}", flush=True)
 			
 			await asyncio.sleep(5)
 	
@@ -677,7 +677,7 @@ BOT_SCRIPTS: dict[str, object] = {
 	"@xhgsgk_bot": BotScripts.script_xhgsgk_bot,	#一诺社工库 @YNDB
 	"@TJAI88bot": BotScripts.script_TJAI88bot,	#图界AI<
 	"@dkeiwfBot": BotScripts.script_dkeiwfbot,	#窝趣免费AI脱衣换脸俱乐部
-	"@yjr438_bot": BotScripts.script_yjr438_bot,	#https://aimu.art/ 幻衣
+	"@HuyaAgent5bot": BotScripts.script_HuyaAgent5bot,	#https://aimu.art/ 幻衣
 	"@Higirlkissme_bot": BotScripts.script_Higirlkissme_bot, #
 }
 

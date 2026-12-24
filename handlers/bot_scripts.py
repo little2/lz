@@ -356,8 +356,8 @@ class BotScripts:
 			print(f"[onyx_kfuhflrbot] 签到回复内容: {reply_text!r}", flush=True)
  
 	@staticmethod
-	async def script_cyfreeplay001bot() -> None:
-		await BotScripts._send_only("@cyfreeplay001bot", "签到")
+	async def script_cyberfreeplay001bot() -> None:
+		await BotScripts._send_only("@cyberfreeplay001bot", "签到")
 
 	@staticmethod
 	async def script_posterre_bot() -> None:
@@ -667,7 +667,7 @@ class BotScripts:
 BOT_SCRIPTS: dict[str, object] = {
 	
 	"@onyx_kfuhflrbot": BotScripts.script_onyx_kfuhflrbot, # oixel.net
-	"@cyfreeplay001bot": BotScripts.script_cyfreeplay001bot,
+	"@cyberfreeplay001bot": BotScripts.script_cyberfreeplay001bot,
 	"@QQCC_123_bot": BotScripts.script_QQCC_123_bot_bot, #https://t.me/AiVisionAV
 	"@huyaback_bot": BotScripts.script_huyaback_bot,
 	"@linglongai_10bot": BotScripts.script_linglongai_10bot,
